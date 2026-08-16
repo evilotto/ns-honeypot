@@ -24,7 +24,7 @@ ns_section honeypot {
 }
 ```
 
-# Concept of Operation
+# Theory of Operation
 
 The installed filter looks at every incoming request and checks if a
 a honeypot handler exists for it.  Honeypot handlers are just the url path
