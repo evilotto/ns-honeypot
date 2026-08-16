@@ -44,3 +44,5 @@ Gaps where the [original project](https://github.com/andreaskasper/http-honeypot
 * The original traps 85+ different known attacks.  This implementation only handles a few currently, but more can easily be added in.
 * The original handles Log4Shell header detection which can't be done only by url matching.
 * The original project does extensive logging and reporting, including to AbuseIPDB.
+* match a suffix in any directory, e.g., `**/.env`
+
