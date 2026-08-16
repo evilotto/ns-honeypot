@@ -1,0 +1,39 @@
+services:
+  naviserver:
+    image: gustafn/naviserver:latest
+    container_name: naviserver
+    restart: unless-stopped
+
+    command: >
+      /usr/local/ns/bin/nsd
+      -f
+      -t /usr/local/ns/conf/nsd-config.d/
+      -u nsadmin
+      -g nsadmin
+
+    volumes:
+      - ../conf/68-honeypot-conf.tcl:/usr/local/ns/conf/nsd-config.d/68-honeypot-conf.tcl
+      - ../lib/zz-honeypot.tcl:/usr/local/ns/modules/tcl/zz-honeypot.tcl
+      - ../honeypot/:/usr/local/ns/honeypot/
+      - ../pages/:/usr/local/ns/pages/
+
+    ports:
+      - 127.0.0.1:8080:8080
+      # - ${ipaddress:-127.0.0.1}:${httpport:-}:8080
+      #- ${ipaddress:-127.0.0.1}:${httpsport:-}:8443
+
+    environment:
+      - TZ=${TZ:-Europe/Vienna}
+      - LD_PRELOAD=${LD_PRELOAD:-}
+
+      # Internal container ports
+      - nsd_httpport=8080
+      - nsd_httpsport=
+
+      # NaviServer layout
+      - nsd_home=${home:-/usr/local/ns}
+      - nsd_pagedir=${pagedir:-/usr/local/ns/pages}
+
+      # TLS
+      - nsd_certificate=${certificate:-/usr/local/ns/etc/server.pem}
+      - nsd_vhostcertificates=${vhostcertificates:-/usr/local/ns/etc/certificates}
