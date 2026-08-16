@@ -141,8 +141,8 @@ namespace eval ::honey {
 
     proc filter {when} {
 	set hproot [ns_config honeypot root [ns_pagepath]]
-	set maxdelay [ns_config honeypot maxdelay 5000]
-	set mindelay [ns_config honeypot mindelay 1000]
+	set maxdelay [ns_config honeypot maxdelay 20000]
+	set mindelay [ns_config honeypot mindelay 3000]
 	set randrange [expr {$maxdelay - $mindelay}]
 
 	set url [ns_conn url]

@@ -12,17 +12,25 @@ over to a separate that delivers in an event-loop like manner.
 ## Installation
 
 1. Copy `lib/zz-honeypot.tcl` to the server tcl library.  The name is `zz-honeypot` because library files are usually loaded in glob order, and the filter wants to be at the front of the line so it can grab things before they hit the rest of the server.
-2. Copy `honeypot/*` to the honeypot root directory. This defaults the server pagedir, but is recommended to be changed.
+2. Copy `honeypot/*` to the honeypot root directory. This defaults to the server pagedir, but is recommended to be changed.
+3. Add the configuration block to the `nsd-config.tcl` file.
 3. Restart the server.
 
 ## Configuration
 ```
 ns_section honeypot {
     ns_param root ${home}/pages  ;# defaults to the server pagedir
-    ns_param maxdelay 5000       ;# default max 5 second delay before sending
-    ns_param mindelay 1000       ;# default min 1 second delay before sending
+    ns_param maxdelay 20000      ;# default max 20 second delay before sending
+    ns_param mindelay 3000       ;# default min 3 second delay before sending
 }
 ```
+
+## Example
+
+The docker-compose file in `dockerfiles` starts up a local naviserver on port 8080
+configured with the honeypot.
+
+`curl -i http://localhost:8080/wp-login.php` to see the result.
 
 # Theory of Operation
 
